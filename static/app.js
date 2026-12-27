@@ -24,6 +24,13 @@ t.addEventListener('input',()=>{
  const n=t.value.split('\n').filter(s=>s.trim()).length;
  $('c').textContent=n+(n===1?' song':' songs')+(n>100?' (only the first 100 will run)':'');
 });
+$('clr').onclick=()=>{t.value='';t.dispatchEvent(new Event('input'));t.focus()};
+$('paste').onclick=async()=>{
+ try{
+  const txt=await navigator.clipboard.readText();
+  if(txt){t.value=(t.value.trim()?t.value.replace(/\s+$/,'')+'\n':'')+txt.trim();t.dispatchEvent(new Event('input'))}
+ }catch(e){t.focus()}
+};
 t.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter')b.click()});
 f.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();b.click()}});
 
@@ -154,7 +161,7 @@ tabs.forEach(x=>x.onclick=()=>{
  tabs.forEach(y=>y.classList.toggle('on',y===x));
  const isLib=x.dataset.v==='vlib';
  $('vdl').hidden=isLib;$('vlib').hidden=!isLib;
- if(window.setCRTColor)window.setCRTColor(isLib?'#1F8A70':'#22687A');
+ if(window.setCRTColor)window.setCRTColor(isLib?'#2B59C3':'#1D7496');
  if(isLib)loadLib();
 });
 

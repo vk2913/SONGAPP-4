@@ -37,7 +37,7 @@
 <nav class="tabs"><button class="on" data-v="vdl">Download</button><button data-v="vlib">Library</button></nav>
 <div id="vdl">
 <section class="card">
- <label for="t">Song names or links (YouTube, Spotify, Instagram Reels, Apple Music, SoundCloud, Share links), one per line</label>
+ <div class="lrow"><label for="t">Song names or links (YouTube, Spotify, Instagram, Apple Music, Share links), one per line</label><span class="lacts"><button type="button" id="paste" class="mini">Paste</button><button type="button" id="clr" class="mini">Clear</button></span></div>
  <textarea id="t" placeholder="Anyma Pictures Of You&#10;https://open.spotify.com/playlist/...&#10;https://www.instagram.com/reel/...&#10;https://share.google/..."></textarea>
  <div class="count"><span id="c">0 songs</span><span>Max 100 per run &bull; Mac-wide dedup ON</span></div>
  <div class="bar">
@@ -69,21 +69,22 @@
 <script>
 if (window.initCRTWarp) {
   window.initCRTWarp(document.getElementById('crt-bg'), {
-    color: '#22687A',
-    backgroundColor: '#090A0E',
+    color: '#1D7496',
+    backgroundColor: '#07090E',
     mask: 'aperture',
-    columns: 104,
-    curvature: 0.20,
+    columns: 120,
+    curvature: 0.18,
     persistence: 0.42,
     scanlineStrength: 0.52,
     brightness: 0.42,
     bloom: 0.85,
-    vignette: 0.56
+    vignette: 0.54
   });
 }
 if (window.initNeonGlyphs) {
   window.initNeonGlyphs(document.getElementById('glyphs-bg'), {
-    colors: ['#C6FF00', '#3EF0C8', '#4C8DFF', '#A8FF60'],
+    maskCanvas: document.querySelector('#crt-bg canvas'),
+    colors: ['#00F5D4', '#4CC9F0', '#729BFF', '#C6FF00'],
     characters: '♪♫♬♩♭♯𝄞',
     cellSize: 22,
     depth: 8,
@@ -91,10 +92,10 @@ if (window.initNeonGlyphs) {
     turn: -10,
     perspective: 58,
     sway: 0.55,
-    density: 0.075,
+    density: 0.09,
     speed: 0.14,
-    opacity: 0.62,
-    brightness: 1.05
+    opacity: 0.72,
+    brightness: 1.15
   });
 }
 </script>

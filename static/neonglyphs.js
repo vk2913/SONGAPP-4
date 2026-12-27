@@ -35,6 +35,8 @@ uniform vec4 uHover;
 uniform vec4 uClicks[${MAX_CLICKS}];
 uniform float uIntro;
 uniform float uOpacity;
+uniform sampler2D uMaskTex;
+uniform float uHasMask;
 out vec4 outColor;
 
 float h21(vec2 p) {
@@ -140,9 +142,13 @@ void main() {
   }
   vec3 col = accum * 0.36 * uBrightness;
   vec2 uv = frag / uRes;
-  float fx = smoothstep(0.0, 0.22, uv.x) * smoothstep(1.0, 0.78, uv.x);
-  float fy = smoothstep(0.0, 0.22, uv.y) * smoothstep(1.0, 0.78, uv.y);
+  float fx = smoothstep(0.0, 0.16, uv.x) * smoothstep(1.0, 0.84, uv.x);
+  float fy = smoothstep(0.0, 0.16, uv.y) * smoothstep(1.0, 0.84, uv.y);
   float edgeMask = fx * fy;
+  if (uHasMask > 0.5) {
+    float crtLum = dot(texture(uMaskTex, uv).rgb, vec3(0.299, 0.587, 0.114));
+    edgeMask *= 1.0 - smoothstep(0.055, 0.14, crtLum);
+  }
   col *= edgeMask;
   float alpha = clamp(max(max(col.r, col.g), col.b), 0.0, 1.0);
   outColor = vec4(col, alpha) * uOpacity;
@@ -184,8 +190,17 @@ void main() {
 
     const u = {};
     ['uAtlas', 'uRes', 'uAtlasGrid', 'uCount', 'uCell', 'uBasis', 'uFocal', 'uDepth', 'uTime', 'uGlyphTime',
-     'uDensity', 'uFlicker', 'uBrightness', 'uColors', 'uColorCount', 'uHover', 'uClicks', 'uIntro', 'uOpacity'
+     'uDensity', 'uFlicker', 'uBrightness', 'uColors', 'uColorCount', 'uHover', 'uClicks', 'uIntro', 'uOpacity',
+     'uMaskTex', 'uHasMask'
     ].forEach(n => { u[n] = gl.getUniformLocation(prog, n); });
+
+    const maskCanvas = opts.maskCanvas || null;
+    const maskTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, maskTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
     const chars = [...(opts.characters || '♪♫♬♩♭♯𝄞')];
     const cols = Math.min(ATLAS_COLUMNS, chars.length), rows = Math.ceil(chars.length / cols);
@@ -258,6 +273,17 @@ void main() {
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, atlasTex);
       gl.uniform1i(u.uAtlas, 0);
+      if (maskCanvas && maskCanvas.width > 0 && maskCanvas.height > 0) {
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, maskTex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, maskCanvas);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.uniform1i(u.uMaskTex, 1);
+        gl.uniform1f(u.uHasMask, 1);
+      } else {
+        gl.uniform1f(u.uHasMask, 0);
+      }
       gl.uniform2f(u.uRes, canvas.width, canvas.height);
       gl.uniform2f(u.uAtlasGrid, cols, rows);
       gl.uniform1f(u.uCount, chars.length);
