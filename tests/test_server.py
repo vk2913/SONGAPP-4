@@ -93,6 +93,20 @@ class TestServerSecurity(unittest.TestCase):
             )
         self.assertEqual(ctx.exception.code, 403)
 
+    def test_proxied_request_cannot_delete_files(self):
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            self._req(
+                "/delete",
+                method="POST",
+                body=json.dumps({"folder": "Mix", "file": "Song.mp3"}).encode(),
+                headers={
+                    "Content-Type": "application/json",
+                    "X-CSRF-Token": self.csrf,
+                    "X-Forwarded-For": "203.0.113.5",
+                },
+            )
+        self.assertEqual(ctx.exception.code, 403)
+
 
 if __name__ == "__main__":
     unittest.main()

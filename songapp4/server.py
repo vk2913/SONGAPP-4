@@ -68,7 +68,12 @@ def make_handler(
         def _host_name(self) -> str:
             return (self.headers.get("Host") or "").split(":")[0].lower()
 
+        def _is_proxied(self) -> bool:
+            return bool(self.headers.get("X-Forwarded-For") or self.headers.get("CF-Connecting-IP"))
+
         def _is_localhost(self) -> bool:
+            if self._is_proxied():
+                return False
             client_ip = self.client_address[0] if self.client_address else ""
             return client_ip in ("127.0.0.1", "::1") and self._host_name() in ("localhost", "127.0.0.1")
 
@@ -91,7 +96,11 @@ def make_handler(
             origin = self.headers.get("Origin")
             if origin:
                 orig_host = (urlparse(origin).hostname or "").lower()
-                if orig_host != self._host_name():
+                fwd_host = (self.headers.get("X-Forwarded-Host") or "").split(":")[0].lower()
+                allowed_hosts = {self._host_name()}
+                if fwd_host:
+                    allowed_hosts.add(fwd_host)
+                if orig_host not in allowed_hosts and not (self._is_proxied() and orig_host.endswith(".trycloudflare.com")):
                     return False
             token = self.headers.get("X-CSRF-Token") or ""
             return token == csrf_token

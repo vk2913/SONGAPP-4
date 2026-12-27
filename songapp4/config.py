@@ -11,7 +11,7 @@ STATIC_DIR = os.path.join(APP_DIR, "static")
 
 PORT = int(os.environ.get("SONGAPP_PORT", "8765"))
 LAN = os.environ.get("SONGAPP_LAN") == "1"
-KEY = secrets.token_urlsafe(16)
+KEY = os.environ.get("SONGAPP_KEY") or secrets.token_urlsafe(16)
 CSRF_TOKEN = secrets.token_urlsafe(24)
 
 ROOT = os.path.expanduser(os.environ.get("SONGAPP_OUT", "~/Music"))

@@ -67,10 +67,11 @@ def main() -> None:
     if not (shutil.which("deno") or shutil.which("node")):
         print("WARNING: no JavaScript runtime found. Many downloads fail without one. Run: brew install deno")
 
-    try:
-        webbrowser.open(f"http://localhost:{PORT}")
-    except Exception:
-        pass
+    if os.environ.get("SONGAPP_NO_BROWSER") != "1":
+        try:
+            webbrowser.open(f"http://localhost:{PORT}")
+        except Exception:
+            pass
 
     handler = make_handler(dm, lib, dedup)
     run_server(PORT, LAN, handler)
