@@ -154,7 +154,7 @@ tabs.forEach(x=>x.onclick=()=>{
  tabs.forEach(y=>y.classList.toggle('on',y===x));
  const isLib=x.dataset.v==='vlib';
  $('vdl').hidden=isLib;$('vlib').hidden=!isLib;
- if(window.setCRTColor)window.setCRTColor(isLib?'#4C8DFF':'#9AE600');
+ if(window.setCRTColor)window.setCRTColor(isLib?'#1F8A70':'#22687A');
  if(isLib)loadLib();
 });
 

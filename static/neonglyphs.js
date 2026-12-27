@@ -139,6 +139,11 @@ void main() {
     L += dL;
   }
   vec3 col = accum * 0.36 * uBrightness;
+  vec2 uv = frag / uRes;
+  float fx = smoothstep(0.0, 0.22, uv.x) * smoothstep(1.0, 0.78, uv.x);
+  float fy = smoothstep(0.0, 0.22, uv.y) * smoothstep(1.0, 0.78, uv.y);
+  float edgeMask = fx * fy;
+  col *= edgeMask;
   float alpha = clamp(max(max(col.r, col.g), col.b), 0.0, 1.0);
   outColor = vec4(col, alpha) * uOpacity;
 }`;
@@ -210,10 +215,10 @@ void main() {
     const clickData = new Float32Array(MAX_CLICKS * 4);
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const s = {
-      cellSize: opts.cellSize ?? 24, depth: opts.depth ?? 6, tilt: opts.tilt ?? 22, turn: opts.turn ?? 0,
-      perspective: opts.perspective ?? 60, sway: opts.sway ?? 0.4, speed: opts.speed ?? 0.12,
-      density: opts.density ?? 0.06, flicker: opts.flicker ?? 0.25, scramble: opts.scramble ?? 0.3,
-      brightness: opts.brightness ?? 0.9, opacity: opts.opacity ?? 0.48
+      cellSize: opts.cellSize ?? 22, depth: opts.depth ?? 8, tilt: opts.tilt ?? 34, turn: opts.turn ?? -10,
+      perspective: opts.perspective ?? 58, sway: opts.sway ?? 0.55, speed: opts.speed ?? 0.14,
+      density: opts.density ?? 0.075, flicker: opts.flicker ?? 0.3, scramble: opts.scramble ?? 0.35,
+      brightness: opts.brightness ?? 1.05, opacity: opts.opacity ?? 0.62
     };
     const state = {
       time: 0, glyphTime: 0, clock: 0, intro: reduce ? INTRO_SECONDS : 0, width: 1, height: 1,
