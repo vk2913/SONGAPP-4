@@ -106,7 +106,11 @@ def make_handler(
             return token == csrf_token
 
         def serve_static(self, filename: str):
-            allowed = {"app.css": "text/css", "app.js": "application/javascript"}
+            allowed = {
+                "app.css": "text/css",
+                "app.js": "application/javascript",
+                "heatwave.js": "application/javascript",
+            }
             if filename not in allowed:
                 return self.send_text("Not found", "text/plain", 404)
             path = os.path.join(STATIC_DIR, filename)
@@ -180,7 +184,7 @@ def make_handler(
             u = urlparse(self.path)
             q, p = parse_qs(u.query), unquote(u.path)
             if p == "/ping":
-                return self.send_text("SONGAPP 4 ok", "text/plain")
+                return self.send_text("SHRIZZ ok", "text/plain")
             ok, extra = self.gate(q)
             if not ok:
                 return self.send_text("Forbidden", "text/plain", 403)

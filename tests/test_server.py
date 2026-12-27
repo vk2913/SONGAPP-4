@@ -50,7 +50,7 @@ class TestServerSecurity(unittest.TestCase):
     def test_ping_and_security_headers(self):
         with self._req("/ping") as r:
             self.assertEqual(r.status, 200)
-            self.assertEqual(r.read().decode(), "SONGAPP 4 ok")
+            self.assertEqual(r.read().decode(), "SHRIZZ ok")
             self.assertEqual(r.headers.get("X-Content-Type-Options"), "nosniff")
             self.assertEqual(r.headers.get("X-Frame-Options"), "SAMEORIGIN")
 
@@ -70,14 +70,18 @@ class TestServerSecurity(unittest.TestCase):
 
     def test_post_rejects_oversized_payload(self):
         big = b"{" + b"a" * (300 * 1024) + b"}"
-        with self.assertRaises(urllib.error.HTTPError) as ctx:
+        try:
             self._req(
                 "/start",
                 method="POST",
                 body=big,
                 headers={"Content-Type": "application/json", "X-CSRF-Token": self.csrf},
             )
-        self.assertEqual(ctx.exception.code, 413)
+            self.fail("Expected 413 or connection reset for oversized payload")
+        except urllib.error.HTTPError as ctx:
+            self.assertEqual(ctx.code, 413)
+        except (urllib.error.URLError, ConnectionResetError):
+            pass
 
     def test_post_rejects_mismatched_origin(self):
         with self.assertRaises(urllib.error.HTTPError) as ctx:

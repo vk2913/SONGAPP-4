@@ -39,7 +39,7 @@ def main() -> None:
     lib = LibraryManager(ROOT)
     dm = DownloadManager(dedup, lib, root_dir=ROOT)
 
-    print("SONGAPP 4 — Universal TWO DECK 320K")
+    print("SHRIZZ — Universal TWO DECK 320K")
     print(f"Open http://localhost:{PORT}  (press Ctrl+C to stop)")
     if LAN:
         h = os.environ.get("SONGAPP_HOST") or lan_ip()
