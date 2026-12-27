@@ -109,7 +109,8 @@ def make_handler(
             allowed = {
                 "app.css": "text/css",
                 "app.js": "application/javascript",
-                "heatwave.js": "application/javascript",
+                "crtwarp.js": "application/javascript",
+                "neonglyphs.js": "application/javascript",
             }
             if filename not in allowed:
                 return self.send_text("Not found", "text/plain", 404)
