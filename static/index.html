@@ -69,25 +69,27 @@
 <script>
 if (window.initCRTWarp) {
   window.initCRTWarp(document.getElementById('crt-bg'), {
-    color: '#c755f7',
+    color: '#9AE600',
     backgroundColor: '#0B0B0C',
     mask: 'aperture',
-    curvature: 0.22,
+    columns: 96,
+    curvature: 0.20,
     persistence: 0.4,
-    brightness: 0.52,
-    bloom: 1.05,
-    vignette: 0.42
+    scanlineStrength: 0.5,
+    brightness: 0.36,
+    bloom: 0.75,
+    vignette: 0.52
   });
 }
 if (window.initNeonGlyphs) {
   window.initNeonGlyphs(document.getElementById('glyphs-bg'), {
-    colors: ['#C6FF00', '#4C8DFF', '#c755f7', '#6fd6f7'],
+    colors: ['#C6FF00', '#4C8DFF', '#A3FF47', '#7AB0FF'],
     characters: '♪♫♬♩♭♯𝄞',
     cellSize: 24,
     depth: 6,
-    density: 0.06,
+    density: 0.05,
     speed: 0.12,
-    opacity: 0.45,
+    opacity: 0.38,
     brightness: 0.85
   });
 }

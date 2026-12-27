@@ -333,7 +333,7 @@ void main() {
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
     const s = {
-      ink: parseHex(opts.color || '#c755f7', [0.78, 0.33, 0.97]),
+      ink: parseHex(opts.color || '#9AE600', [0.60, 0.90, 0.0]),
       paper: parseHex(opts.backgroundColor || '#0B0B0C', [0.043, 0.043, 0.047]),
       speed: opts.speed ?? 0.45,
       amplitude: (opts.waveAmplitude ?? 0.3) / 0.28,
@@ -539,6 +539,7 @@ void main() {
     });
 
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); state.lost = true; });
+    window.setCRTColor = hex => { s.ink = parseHex(hex, s.ink); };
     resize();
     requestAnimationFrame(tick);
   };

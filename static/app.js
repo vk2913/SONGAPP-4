@@ -24,6 +24,8 @@ t.addEventListener('input',()=>{
  const n=t.value.split('\n').filter(s=>s.trim()).length;
  $('c').textContent=n+(n===1?' song':' songs')+(n>100?' (only the first 100 will run)':'');
 });
+t.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter')b.click()});
+f.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();b.click()}});
 
 b.addEventListener('click',async e=>{
  const r=document.createElement('span');r.className='rip';
@@ -148,7 +150,13 @@ async function reveal(folder){await post('/reveal',{folder})}
 
 const bt=$('beats');for(let k=0;k<30;k++){const s=document.createElement('s');s.style.cssText=`--d:${(.35+Math.random()*.5).toFixed(2)}s;--h:${20+Math.random()*80|0}%`;bt.append(s)}
 const tabs=document.querySelectorAll('.tabs button');
-tabs.forEach(x=>x.onclick=()=>{tabs.forEach(y=>y.classList.toggle('on',y===x));$('vdl').hidden=x.dataset.v!=='vdl';$('vlib').hidden=x.dataset.v!=='vlib';if(x.dataset.v==='vlib')loadLib()});
+tabs.forEach(x=>x.onclick=()=>{
+ tabs.forEach(y=>y.classList.toggle('on',y===x));
+ const isLib=x.dataset.v==='vlib';
+ $('vdl').hidden=isLib;$('vlib').hidden=!isLib;
+ if(window.setCRTColor)window.setCRTColor(isLib?'#4C8DFF':'#9AE600');
+ if(isLib)loadLib();
+});
 
 const lib=$('lib'),au=$('au'),lq=$('lq'),ls=$('ls');
 let LIB=[],queue=[],cur='';const shut=new Set();
